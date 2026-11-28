@@ -163,9 +163,10 @@ export default function LearnSession({ initialCards, onAnswer, doneActions }: Le
             </section>
 
             {/* key: every position is mounted fresh, so the card does not flip back visibly,
-                also when the same card comes up twice in a row */}
+                also when the same card comes up twice in a row.
+                The prefix keeps it unique among its siblings (the chat below uses the same ids). */}
             <Flashcard
-                key={`${card.id}-${index}`}
+                key={`card-${card.id}-${index}`}
                 ref={cardRef}
                 card={card}
                 flipped={flipped}
@@ -241,7 +242,7 @@ export default function LearnSession({ initialCards, onAnswer, doneActions }: Le
             {/* only after flipping: before, the chat could give away the solution */}
             {settings.aiEnabled && flipped && (
                 <CardChat
-                    key={`${card.id}-${index}`}
+                    key={`chat-${card.id}-${index}`}
                     cardId={card.id}
                     answer={typedAnswer}
                     check={check.status === "done" ? check.result : null}

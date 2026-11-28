@@ -182,6 +182,17 @@ describe("LearnSession with AI check", () => {
         expect(screen.getByText("Frag die KI zu dieser Karte")).toBeInTheDocument();
     });
 
+    it("shows only the current card after answering with the chat open", async () => {
+        const user = userEvent.setup();
+        renderSession();
+        await user.click(screen.getByRole("button", { name: "Umdrehen" }));
+        await user.click(screen.getByRole("button", { name: "Gewusst" }));
+
+        // the card and the chat once had the same key, so React kept the old card
+        expect(screen.getAllByRole("button", { name: /Vorderseite|Rückseite/ })).toHaveLength(1);
+        expect(screen.queryByText("dog")).not.toBeInTheDocument();
+    });
+
     it("can be switched off in the session and remembers it", async () => {
         const user = userEvent.setup();
         renderSession();
