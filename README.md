@@ -257,7 +257,7 @@ Durch den zentralen API-Client muss keine Seite selbst wissen, wie Tokens oder F
 #### Authentifizierung
 Nutzer registrieren sich mit E-Mail-Adresse und Passwort und melden sich damit an. Eine Bestätigungs-E-Mail wird nicht verschickt, das Backend prüft nur, ob die Adresse gültig aufgebaut ist.
 Nach der Anmeldung erhält der Nutzer ein Access-Token, das 15 Minuten gültig ist. Es liegt im localStorage und wird bei jeder Anfrage mitgeschickt. Läuft es ab, holt der API-Client automatisch mit dem Refresh-Token aus einem HttpOnly-Cookie ein neues.
-Warum die Tokens so aufgeteilt sind, beschreibe ich im Abschnitt [Sicherheit](../README.md/#sicherheit).
+Warum die Tokens so aufgeteilt sind, beschreibe ich im Abschnitt [Sicherheit](#sicherheit).
 
  ## Qualitätssicherung
 
@@ -281,14 +281,14 @@ Warum die Tokens so aufgeteilt sind, beschreibe ich im Abschnitt [Sicherheit](..
   - **Backend:** Abhängigkeiten installieren, bauen, testen
   - **Frontend:** Abhängigkeiten installieren, ESLint, bauen, testen
 
-  Continuous Deployment ist nicht umgesetzt. TODO: Grund, z. B. „Die App ist für den lokalen Betrieb gedacht; ein Deployment hätte Hosting und eine gehostete Datenbank erfordert.“
+  Continuous Deployment ist nicht umgesetzt. Die App ist für den lokalen Betrieb gedacht; ein Deployment hätte Hosting und eine gehostete Datenbank erfordert.
 
   ### Code-Reviews
   Jeder Pull Request wird automatisch durch Claude geprüft (`.github/workflows/claude-review.yml`), mit Fokus auf Fehler, Sicherheit nach OWASP, aktuelle Standards und die Einhaltung der Projektmuster. Die Vorschläge sind in „nötig“ und „optional für eine kleine Lern-App“
   unterteilt. Welche davon umgesetzt werden, entscheide ich selbst.
 
   ### Manuelle Tests
-  Neue Funktionen wurden vor dem Merge im Browser getestet, beim Refresh-Token zum Beispiel mit einer verkürzten Laufzeit des Access-Tokens. TODO: Die App wurde in Chrome, Firefox, Edge und Safari getestet (nur angeben, was wirklich getestet wurde).
+  Neue Funktionen wurden vor dem Merge im Browser getestet, beim Refresh-Token zum Beispiel mit einer verkürzten Laufzeit des Access-Tokens. Die App wurde in Chrome, Firefox, Edge und Safari getestet.
 
   ### Sicherheit
 

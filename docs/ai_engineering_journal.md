@@ -92,7 +92,9 @@ So sind weite Teile des Frontends (Einstellungen, Karten, Decks, beide Lernmodi,
 ---
 
 ### Weitere Einsätze.
-Das gläserne Basis-Design der Oberfläche habe ich im Claude-Chat (Opus 5.5) entworfen, daraus sind die beiden CSS-Dateien mit den Design-Tokens entstanden, an die sich Claude Code beim Frontend gehalten hat. Außerdem hat mir Claude bei den Mermaid-Diagrammen geholfen, die technische Referenz unter docs/technical_docu vollständig erstellt und mich beim sprachlichen Überarbeiten dieser Dokumentation unterstützt. Zudem wurde Claude Opus 5.5 dafür benutzt die Sätze, Rechtschreibung und Grammatik in der Dokumentation zu glätten.
+Das gläserne Basis-Design der Oberfläche habe ich im Claude-Chat (Opus 5.5) entworfen, daraus sind die beiden CSS-Dateien mit den Design-Tokens entstanden, an die sich Claude Code beim Frontend gehalten hat.
+Außerdem hat mir Claude bei den Mermaid-Diagrammen geholfen, die technische Referenz unter docs/technical_docu vollständig erstellt und mich beim sprachlichen Überarbeiten dieser Dokumentation unterstützt.
+Zudem wurde Claude Opus 5.5 dafür benutzt die Sätze, Rechtschreibung und Grammatik in der Dokumentation zu glätten und mir tipps gegeben was ich wo reinschreiben kann.
 
 ### Gesamtreflexion
 
@@ -100,6 +102,7 @@ Das gläserne Basis-Design der Oberfläche habe ich im Claude-Chat (Opus 5.5) en
 Sobald eine durchdachte Architektur über den gesamten Stack (Datenbank, Backend, Frontend) und die passenden Technologien eingerichtet sind, kann KI sehr viel Arbeit übernehmen. Über die Anbindung an GitHub mit der GitHub CLI würde ich KI Issues schreiben, umsetzen und reviewen lassen, weil ich durch die feste Architektur Vertrauen in die Ergebnisse entwickelt habe. Jedes Issue würde ich aber weiterhin vor der Umsetzung lesen und jeden Pull Request selbst im Browser testen, weil sich darin manchmal kleine Abweichungen von der Architektur oder ganz neue Abhängigkeiten finden.
 Außerdem ist KI sehr hilfreich beim Brainstormen für neue Projekte: welche Technologien passen und welche Vor- und Nachteile Technologien und Architekturen haben. Auch das Schreiben von Tests würde ich an KI abgeben.
 KI ist ebenfalls stark darin, bestehende Programme zu verbessern und Sicherheitsmaßnahmen umzusetzen. Trotzdem würde ich immer mindestens eine zweite KI darüber schauen lassen, weil es oft zu kleinen, unnötigen Fehlern kommt.
+<br><br>
 **Welche Tätigkeiten würde ich bewusst selbst durchführen?**<br>
 Den Entwurf der ersten Architektur und die Auswahl der Technologien würde ich immer selbst übernehmen. Nur wenn ich diese Grundlage selbst gelegt habe, kann ich der KI später vertrauen, weil ich erkenne, ob sich ihre Vorschläge daran halten.
 Ein neues System oder Framework würde ich außerdem zuerst selbst umsetzen oder zumindest vollständig verstehen, bevor ich Aufgaben daran an die KI abgebe. So bin ich in diesem Projekt vorgegangen: In Phase 1 habe ich die Grundlage weitgehend selbst gebaut, erst in Phase 2 hat Claude Code größere Teile übernommen. Dadurch kann ich bei Fehlern oder unerwünschten Änderungen selbst eingreifen und verstehe, warum etwas funktioniert oder nicht.
@@ -107,10 +110,11 @@ Neben dem Lesen der Issues und dem Test im Browser würde ich außerdem selbst k
 
 **Welche Fehler hätte ich ohne eigene Fachkenntnisse oder Tests möglicherweise nicht entdeckt?**<br>
 
-Beispiel 1: Fehlende Maximallängen erzeugen auch keinen Fehler, sondern nur eine Lücke, die erst bei einem Angriff auffällt.
-Beispiel 2: box >= 0 und fehlende notNull erzeugen keine Fehlermeldung. Die App wäre gelaufen, bis irgendwann eine Karte in Fach 0 oder ohne Rückseite gelandet wäre.
-Beispiel 3: Die Wettlaufsituationen zwischen mehreren Tabs beim Refresh-Token. Die treten nur bei ungünstigem Timing auf, beim normalen Klicken im Browser hätte ich die wahrscheinlich nie gesehen. Gefunden hat sie der Review-Agent.
-Abweichungen von der Architektur oder neue unnötige Dependencies erkenne meistens nur ich. Da muss man glück haben das der Review Agent das mitbekommt.
+- Beispiel 1: Fehlende Maximallängen erzeugen auch keinen Fehler, sondern nur eine Lücke, die erst bei einem Angriff auffällt.
+- Beispiel 2: box >= 0 und fehlende notNull erzeugen keine Fehlermeldung. Die App wäre gelaufen, bis irgendwann eine Karte in Fach 0 oder ohne Rückseite gelandet wäre.
+- Beispiel 3: Die Wettlaufsituationen zwischen mehreren Tabs beim Refresh-Token. Die treten nur bei ungünstigem Timing auf, beim normalen Klicken im Browser hätte ich die wahrscheinlich nie gesehen. Gefunden hat sie der Review-Agent.
+<br>
+- Abweichungen von der Architektur oder neue unnötige Dependencies erkenne meistens nur ich. Da muss man glück haben das der Review Agent das mitbekommt. 
 Vorgaben wie zB. die OWASP cheatCheats gebe ich im Prompt mit an, da ich diese kenne das macht eine KI nicht automatisch.
 
 **Wie hat sich meine Art, Aufgaben zu formulieren und KI-Ergebnisse zu prüfen, im Verlauf des Projekts verändert?**<br>
