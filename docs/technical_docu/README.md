@@ -13,7 +13,7 @@
 | [Mehrsprachigkeit](i18n.md) | Deutsch und Englisch: Texte hinzufügen, Fehlercodes übersetzen, neue Sprache |
 | [KI-Anbindung](ai.md) | OpenRouter einrichten, Antwortprüfung, Datenschutz und Sicherheit |
 | [Tests](testing.md) | Vitest in Backend und Frontend: ausführen, Aufbau, was getestet wird |
-| [Datenmodell](../Datenmodell.md) | Tabellen und Beziehungen der PostgreSQL-Datenbank |
+| [Datenmodell](Datenmodell.md) | Tabellen und Beziehungen der PostgreSQL-Datenbank |
 
 ## Architektur im Überblick
 
