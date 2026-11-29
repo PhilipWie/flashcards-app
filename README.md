@@ -157,7 +157,7 @@ flowchart LR
 ### Datenmodell
 Die Datenbank besteht aus fünf Tabellen. Die Tabelle users dient der Nutzerverwaltung (email, password_hash), die Tabelle decks organisiert die Karteikarten in Decks pro Nutzer. Die Tabelle cards bildet eine Karteikarte mit Vorder- und Rückseite ab und gehört genau zu einem Deck. Wem eine Karte gehört, ergibt sich über das Deck. In der Karte selbst liegen auch die Felder für die Leitner-Logik: das aktuelle Fach (box) und das nächste Wiederholungsdatum (next_review). Die Tabelle reviews speichert jede Antwort mit correct und reviewed_at als Lernhistorie für die Statistik.
 Zu guter Letzt dient die Tabelle refresh_tokens der sicheren Verwaltung der Refresh-Tokens, mit denen neue Access-Tokens ausgestellt werden. Gespeichert wird dabei nur ein Hash des Tokens. Alle Tokens einer Anmeldung teilen sich eine family_id: Wird ein bereits ersetztes Refresh-Token erneut verwendet, deutet das auf einen Diebstahl hin, und die gesamte Familie wird ungültig.
-Das Datenmodell wurde größtenteils selbst erstellt und von KI zur Sicherheit überprüft und verbessert. Die genaue Aufgabenverteilung steht im AI-Engineering Journal.
+Die Tabellen users, decks und cards habe ich selbst entworfen, reviews und refresh_tokens sind später mit KI-Unterstützung entstanden. Die genaue Aufgabenverteilung steht im [AI-Engineering Journal](docs/ai_engineering_journal.md).
 ```mermaid
 erDiagram
     users ||--o{ decks : "besitzt"
@@ -257,7 +257,7 @@ Durch den zentralen API-Client muss keine Seite selbst wissen, wie Tokens oder F
 #### Authentifizierung
 Nutzer registrieren sich mit E-Mail-Adresse und Passwort und melden sich damit an. Eine Bestätigungs-E-Mail wird nicht verschickt, das Backend prüft nur, ob die Adresse gültig aufgebaut ist.
 Nach der Anmeldung erhält der Nutzer ein Access-Token, das 15 Minuten gültig ist. Es liegt im localStorage und wird bei jeder Anfrage mitgeschickt. Läuft es ab, holt der API-Client automatisch mit dem Refresh-Token aus einem HttpOnly-Cookie ein neues.
-Warum die Tokens so aufgeteilt sind, beschreibe ich im Abschnitt [Sicherheit](#Sicherheit).
+Warum die Tokens so aufgeteilt sind, beschreibe ich im Abschnitt [Sicherheit](../README.md/#sicherheit).
 
  ## Qualitätssicherung
 
@@ -273,7 +273,7 @@ Warum die Tokens so aufgeteilt sind, beschreibe ich im Abschnitt [Sicherheit](#S
   - **React-Komponenten** mit Testing Library, so wie ein Nutzer sie bedient
   - **KI-Anbindung** mit einem simulierten `fetch`, also ohne echten API-Schlüssel und ohne Kosten
 
-  Nicht abgedeckt sind Tests gegen die echte Datenbank und End-to-End-Tests im Browser. Eine Übersicht aller Testdateien steht in [testing.md](technical_docu/testing.md).
+  Nicht abgedeckt sind Tests gegen die echte Datenbank und End-to-End-Tests im Browser. Eine Übersicht aller Testdateien steht in (technical docu (KI))[testing.md](docs/technical_docu/testing.md).
 
   ### Continuous Integration und Deployment
   Bei jedem Push und Pull Request auf `main` und `develop` läuft eine GitHub-Actions-Pipeline (`.github/workflows/ci.yml`):
@@ -295,8 +295,8 @@ Warum die Tokens so aufgeteilt sind, beschreibe ich im Abschnitt [Sicherheit](#S
   Sicherheit ist ein eigenes Qualitätsmerkmal. Die Maßnahmen orientieren sich an den [OWASP Cheat Sheets](https://cheatsheetseries.owasp.org):
 
   - **Tokens:** Das Access-Token liegt im `localStorage` und wäre dort bei einem XSS-Angriff auslesbar, deshalb gilt es nur 15 Minuten. Das Refresh-Token liegt in einem `HttpOnly`-Cookie, das JavaScript nicht lesen kann. Es wird bei jeder Nutzung ausgetauscht (Rotation).
-  Wird ein bereits ausgetauschtes Token erneut benutzt, wird der ganze Login gesperrt (siehe [Datenmodell](technical_docu/Datenmodell.md)).
-  - **Passwörter** werden nur als argon2-Hash gespeichert. Eine Maximallänge für Passwort und E-Mail schützt vor Überlastungsangriffen (siehe [AI Engineering Journal](ai_engineering_journal.md), Beispiel 1).
+  Wird ein bereits ausgetauschtes Token erneut benutzt, wird der ganze Login gesperrt (siehe (technical Doku (KI)) [Datenmodell](docs/technical_docu/Datenmodell.md)).
+  - **Passwörter** werden nur als argon2-Hash gespeichert. Eine Maximallänge für Passwort und E-Mail schützt vor Überlastungsangriffen (siehe [AI Engineering Journal](docs/ai_engineering_journal.md), Beispiel 1).
   - **Zugriffsschutz:** Jede Route prüft über Karte → Deck → Nutzer, ob die angefragten Daten dem angemeldeten Nutzer gehören.
   - **SQL-Injection** wird durch parametrisierte Abfragen über Drizzle ORM verhindert.
   - **CSRF, CORS und Rate Limiting:** Die Cookie-Routen prüfen Herkunft (`Origin`) und einen eigenen Header, CORS erlaubt nur das eigene Frontend, und Login sowie Token-Erneuerung sind in der Zahl der Anfragen begrenzt.
@@ -315,9 +315,10 @@ Die App hat auch Grenzen. Es gibt keine Tests gegen die echte Datenbank und kein
 Außerdem läuft die App bisher nur lokal. Das wären aber alles in Zukunf umsetzbare nächste Schritte.
 Ausserdem könnte man die App einmal in einer VM mit einem Penetration Test wie ZAP Testen um Sicherheitsschwachstellen zu identifizieren. <br>
 Meinen Einsatz von Künstlicher Intelligenz in dem Projekt beschreibe ich hier: [AI_Engineering_Journal](docs/ai_engineering_journal.md)
+
 ---
 1. [AI_Engineering_Journal](docs/ai_engineering_journal.md)
-2. [Technische Dokumentation](technical_docu/README.md) (KI generiert) dient als Nachschlagewerk.
+2. [Technische Dokumentation](docs/technical_docu/README.md) (KI generiert) dient als Nachschlagewerk.
 
 ***
 Author: [PhilipWie -> github](https://github.com/PhilipWie)
