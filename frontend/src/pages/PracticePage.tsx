@@ -109,7 +109,7 @@ export default function PracticePage() {
 
     if (sessionCards !== null) {
         return (
-            <div className="stack stack--narrow">
+            <div className="stack stack--learn">
                 {backLink}
                 <LearnSession
                     key={round}
