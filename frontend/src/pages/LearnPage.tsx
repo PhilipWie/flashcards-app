@@ -119,7 +119,7 @@ export default function LearnPage() {
     }
 
     return (
-        <div className="stack stack--narrow">
+        <div className="stack stack--learn">
             {backLink}
             <LearnSession initialCards={dueCards} onAnswer={saveAnswer} doneActions={deckActions} />
         </div>

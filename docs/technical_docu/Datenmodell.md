@@ -1,10 +1,10 @@
 # Datenmodell
 Die Karteikarten app benutzt eine PostgreSQL-Datenbank mit fünf Tabellen.
-Für die technische umsetzung der PostgreSQL Datenbank wurde eine [docker-compose.yml](../backend/docker-compose.yml) Datei erstellt <br>
+Für die technische umsetzung der PostgreSQL Datenbank wurde eine [docker-compose.yml](../../backend/docker-compose.yml) Datei erstellt <br>
 um die DB lokal zu deployen.
 Für die erstellung, konfiguration und wartbarkeit des Datenmodells wurde Drizzle ORM verwendet. 
-- Das Schema liegt in [schema.ts](../backend/src/db/schema.ts)
-- Die erzeugte SQL-Migrationen liegen in [migrations](../backend/drizzle)
+- Das Schema liegt in [schema.ts](../../backend/src/db/schema.ts)
+- Die erzeugte SQL-Migrationen liegen in [migrations](../../backend/drizzle)
 
 
 ## ERM Diagramm
@@ -67,4 +67,4 @@ erDiagram
 - Wird ein Nutzer gelöscht, werden seine Stapel und deren Karten automatisch mitgelöscht (cascade)
 - Karten haben keine eigene userid. Wem eine Karte gehört, ergibt sich über ihren Stapel.
 - Eine Karte hat beliebig viele Einträge in `reviews`, einen pro Antwort im Lernmodus (Lernhistorie für die Statistik). Wird die Karte gelöscht, verschwinden auch ihre Einträge. Die Zuordnung zum Nutzer läuft über Karte und Stapel.
-- Ein Nutzer hat beliebig viele Einträge in `refresh_tokens`, einen pro ausgestelltem Refresh-Token. Alle Tokens einer Anmeldung teilen sich eine `family_id`. Ersetzte Tokens bleiben bis zum Ablauf gespeichert, damit eine erneute Nutzung auffällt. Abgelaufene Einträge werden beim nächsten Login gelöscht. Details: [JWT, Refresh-Token](technical_docu/jwt.md#refresh-token)
+- Ein Nutzer hat beliebig viele Einträge in `refresh_tokens`, einen pro ausgestelltem Refresh-Token. Alle Tokens einer Anmeldung teilen sich eine `family_id`. Ersetzte Tokens bleiben bis zum Ablauf gespeichert, damit eine erneute Nutzung auffällt. Abgelaufene Einträge werden beim nächsten Login gelöscht. Details: [JWT, Refresh-Token](jwt.md#refresh-token)

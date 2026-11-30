@@ -436,6 +436,12 @@ a {
   margin: 0 auto;
 }
 
+/* running learn session: about 95% of the top bar width (issue #46) */
+.stack--learn {
+  width: 95%;
+  margin: 0 auto;
+}
+
 .page-header h1 { margin: 0; }
 .page-header p { margin: var(--space-1) 0 0; }
 
@@ -645,6 +651,32 @@ textarea.input {
 }
 
 /* ---------- Learn mode ---------- */
+/* card, typed answer and buttons; the chat sits below them by default (mobile first) */
+.learn-layout,
+.learn-main {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+/* Very wide screens: the chat becomes a side panel right of the learn column.
+   The first track is 100%, so the card keeps its width and stays centered under the top bar;
+   the chat track overflows the column into the free space on the right.
+   Its width is that free space ((100vw - 100%) / 2) minus the gap (1.5rem) and a margin to the
+   window edge (1.25rem, also room for a scrollbar), at most 36rem. From 97rem it is at least
+   about 18rem wide, below that the chat stays under the card. */
+@media (min-width: 97rem) {
+  .learn-layout--chat {
+    grid-template-columns: 100% min(36rem, calc((100vw - 100%) / 2 - 2.75rem));
+  }
+
+  /* stays visible while scrolling (needs align-items: start above) */
+  .learn-layout--chat .card-chat {
+    position: sticky;
+    top: var(--space-5);
+  }
+}
+
 .learn-progress {
   gap: var(--space-2);
   padding: var(--space-3) var(--space-5);

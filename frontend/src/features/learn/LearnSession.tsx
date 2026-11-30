@@ -151,6 +151,8 @@ export default function LearnSession({ initialCards, onAnswer, doneActions }: Le
     const suggested = check.status === "done" ? check.result.verdict : null;
     // the card was already shown earlier in this round
     const isRepeat = cards.findIndex((c) => c.id === card.id) < index;
+    // only after flipping: before, the chat could give away the solution
+    const showChat = settings.aiEnabled && flipped;
 
     return (
         <>
@@ -162,92 +164,97 @@ export default function LearnSession({ initialCards, onAnswer, doneActions }: Le
                 <progress className="progress" max={total} value={index} aria-label={t("session.progress")} />
             </section>
 
-            {/* key: every position is mounted fresh, so the card does not flip back visibly,
-                also when the same card comes up twice in a row.
-                The prefix keeps it unique among its siblings (the chat below uses the same ids). */}
-            <Flashcard
-                key={`card-${card.id}-${index}`}
-                ref={cardRef}
-                card={card}
-                flipped={flipped}
-                onFlip={toggleCard}
-            />
+            {/* very wide screens: the chat is a side panel right of the centered card column,
+                so it is visible without scrolling. Otherwise it sits below the card (issue #46) */}
+            <div className={`learn-layout${showChat ? " learn-layout--chat" : ""}`}>
+                <div className="learn-main">
+                    {/* key: every position is mounted fresh, so the card does not flip back visibly,
+                        also when the same card comes up twice in a row.
+                        The prefix keeps the keys of card and chat apart (both use card id and position). */}
+                    <Flashcard
+                        key={`card-${card.id}-${index}`}
+                        ref={cardRef}
+                        card={card}
+                        flipped={flipped}
+                        onFlip={toggleCard}
+                    />
 
-            {settings.typeAnswer && flipped && (
-                <div className="panel glass answer-typed">
-                    <p className="answer-typed__label">{t("session.yourAnswer")}</p>
-                    {typedAnswer.trim() ? <p>{typedAnswer.trim()}</p> : <p className="text-muted">{t("session.noAnswer")}</p>}
-                    {check.status !== "idle" && <AiResult state={check} />}
-                </div>
-            )}
+                    {settings.typeAnswer && flipped && (
+                        <div className="panel glass answer-typed">
+                            <p className="answer-typed__label">{t("session.yourAnswer")}</p>
+                            {typedAnswer.trim() ? <p>{typedAnswer.trim()}</p> : <p className="text-muted">{t("session.noAnswer")}</p>}
+                            {check.status !== "idle" && <AiResult state={check} />}
+                        </div>
+                    )}
 
-            {error && (
-                <p className="notice notice--error" role="alert">
-                    {error}
-                </p>
-            )}
+                    {error && (
+                        <p className="notice notice--error" role="alert">
+                            {error}
+                        </p>
+                    )}
 
-            <div className="learn-actions">
-                {flipped ? (
-                    <>
-                        <button
-                            type="button"
-                            className={`btn btn--glass${suggested === "wrong" ? " is-suggested" : ""}`}
-                            disabled={sending}
-                            onClick={() => answer(false)}
-                        >
-                            <X aria-hidden="true" />
-                            {t("session.didntKnow")}
-                        </button>
-                        <button
-                            type="button"
-                            className={`btn btn--success${suggested === "correct" ? " is-suggested" : ""}`}
-                            disabled={sending}
-                            onClick={() => answer(true)}
-                        >
-                            <Check aria-hidden="true" />
-                            {t("session.knew")}
-                        </button>
-                    </>
-                ) : settings.typeAnswer ? (
-                    <AnswerInput
-                        key={`${card.id}-${index}`}
-                        value={typedAnswer}
-                        onChange={changeAnswer}
-                        onSubmit={() => flipFromInput(autoCheck)}
-                        onCheck={aiActive && !autoCheck ? () => flipFromInput(true) : undefined}
-                    >
-                        {aiAvailable && (
-                            <label className="switch">
-                                <input
-                                    type="checkbox"
-                                    role="switch"
-                                    className="switch__input"
-                                    checked={settings.aiCheck}
-                                    onChange={(e) => updateSettings({ aiCheck: e.target.checked })}
-                                />
-                                <span className="switch__track" aria-hidden="true" />
-                                {t("session.aiSwitch")}
-                            </label>
+                    <div className="learn-actions">
+                        {flipped ? (
+                            <>
+                                <button
+                                    type="button"
+                                    className={`btn btn--glass${suggested === "wrong" ? " is-suggested" : ""}`}
+                                    disabled={sending}
+                                    onClick={() => answer(false)}
+                                >
+                                    <X aria-hidden="true" />
+                                    {t("session.didntKnow")}
+                                </button>
+                                <button
+                                    type="button"
+                                    className={`btn btn--success${suggested === "correct" ? " is-suggested" : ""}`}
+                                    disabled={sending}
+                                    onClick={() => answer(true)}
+                                >
+                                    <Check aria-hidden="true" />
+                                    {t("session.knew")}
+                                </button>
+                            </>
+                        ) : settings.typeAnswer ? (
+                            <AnswerInput
+                                key={`${card.id}-${index}`}
+                                value={typedAnswer}
+                                onChange={changeAnswer}
+                                onSubmit={() => flipFromInput(autoCheck)}
+                                onCheck={aiActive && !autoCheck ? () => flipFromInput(true) : undefined}
+                            >
+                                {aiAvailable && (
+                                    <label className="switch">
+                                        <input
+                                            type="checkbox"
+                                            role="switch"
+                                            className="switch__input"
+                                            checked={settings.aiCheck}
+                                            onChange={(e) => updateSettings({ aiCheck: e.target.checked })}
+                                        />
+                                        <span className="switch__track" aria-hidden="true" />
+                                        {t("session.aiSwitch")}
+                                    </label>
+                                )}
+                            </AnswerInput>
+                        ) : (
+                            <button type="button" className="btn btn--primary" onClick={() => setFlipped(true)}>
+                                <RotateCcw aria-hidden="true" />
+                                {t("session.flip")}
+                            </button>
                         )}
-                    </AnswerInput>
-                ) : (
-                    <button type="button" className="btn btn--primary" onClick={() => setFlipped(true)}>
-                        <RotateCcw aria-hidden="true" />
-                        {t("session.flip")}
-                    </button>
+                    </div>
+                </div>
+
+                {showChat && (
+                    <CardChat
+                        key={`chat-${card.id}-${index}`}
+                        cardId={card.id}
+                        answer={typedAnswer}
+                        check={check.status === "done" ? check.result : null}
+                    />
                 )}
             </div>
-
-            {/* only after flipping: before, the chat could give away the solution */}
-            {settings.aiEnabled && flipped && (
-                <CardChat
-                    key={`chat-${card.id}-${index}`}
-                    cardId={card.id}
-                    answer={typedAnswer}
-                    check={check.status === "done" ? check.result : null}
-                />
-            )}
         </>
     );
 }

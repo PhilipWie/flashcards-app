@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import request from "supertest";
 import app from "./app.js";
 import { signToken } from "./jwt.js";
+import { ANSWER_MAX } from "./lib/answerCheck.js";
 
 // only routes that answer before the database is used,
 // so these tests run without PostgreSQL (e.g. in CI)
@@ -84,7 +85,7 @@ describe("POST /api/cards/:id/check", () => {
         ["no answer", {}],
         ["an empty answer", { answer: "   " }],
         ["a non-string answer", { answer: 42 }],
-        ["a too long answer", { answer: "x".repeat(501) }],
+        ["a too long answer", { answer: "x".repeat(ANSWER_MAX + 1) }],
     ])("rejects %s", async (_name, body) => {
         const res = await check(body);
         expect(res.status).toBe(400);

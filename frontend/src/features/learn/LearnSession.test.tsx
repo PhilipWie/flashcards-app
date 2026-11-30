@@ -54,17 +54,39 @@ describe("LearnSession with typed answer", () => {
         expect(screen.queryByRole("switch", { name: "KI-Prüfung" })).not.toBeInTheDocument();
     });
 
-    it("flips the card with Enter and shows the typed answer", async () => {
+    it("flips the card with Ctrl+Enter and shows the typed answer", async () => {
         const user = userEvent.setup();
         renderSession();
 
         const input = screen.getByLabelText("Deine Antwort");
         expect(input).toHaveFocus();
-        await user.type(input, "  dog {Enter}");
+        await user.type(input, "  dog {Control>}{Enter}{/Control}");
 
         expect(screen.getByRole("button", { name: /Rückseite/ })).toHaveFocus();
         expect(screen.getByText("Deine Antwort").parentElement).toHaveTextContent("Deine Antwortdog");
         expect(screen.queryByLabelText("Deine Antwort")).not.toBeInTheDocument();
+    });
+
+    it("flips the card with Cmd+Enter on macOS", async () => {
+        const user = userEvent.setup();
+        renderSession();
+        await user.type(screen.getByLabelText("Deine Antwort"), "dog{Meta>}{Enter}{/Meta}");
+        expect(screen.getByRole("button", { name: /Rückseite/ })).toHaveFocus();
+    });
+
+    it("adds a line break with Enter and keeps it after flipping", async () => {
+        const user = userEvent.setup();
+        renderSession();
+
+        const input = screen.getByLabelText("Deine Antwort");
+        await user.type(input, "a dog{Enter}a pet");
+        // Enter alone does not flip
+        expect(input).toHaveValue("a dog\na pet");
+        expect(screen.getByRole("button", { name: /Vorderseite/ })).toBeInTheDocument();
+
+        await user.click(screen.getByRole("button", { name: "Umdrehen" }));
+        // getByText normalizes whitespace by default, compare the raw text instead
+        expect(screen.getByText((_, el) => el?.tagName === "P" && el.textContent === "a dog\na pet")).toBeInTheDocument();
     });
 
     it("says so when nothing was typed", async () => {
@@ -80,7 +102,7 @@ describe("LearnSession with typed answer", () => {
         const user = userEvent.setup();
         const { onAnswer } = renderSession();
 
-        await user.type(screen.getByLabelText("Deine Antwort"), "dog{Enter}");
+        await user.type(screen.getByLabelText("Deine Antwort"), "dog{Control>}{Enter}{/Control}");
         await user.click(screen.getByRole("button", { name: "Gewusst" }));
 
         expect(onAnswer).toHaveBeenCalledWith(cards[0], true);
@@ -92,7 +114,7 @@ describe("LearnSession with typed answer", () => {
 
     it("limits the answer length", () => {
         renderSession();
-        expect(screen.getByLabelText("Deine Antwort")).toHaveAttribute("maxLength", "500");
+        expect(screen.getByLabelText("Deine Antwort")).toHaveAttribute("maxLength", "2000");
     });
 });
 
@@ -120,10 +142,10 @@ describe("LearnSession with AI check", () => {
         expect(screen.getByRole("button", { name: "Nicht gewusst" })).not.toHaveClass("is-suggested");
     });
 
-    it("does not check on Enter in button mode", async () => {
+    it("does not check on Ctrl+Enter in button mode", async () => {
         const user = userEvent.setup();
         renderSession();
-        await user.type(screen.getByLabelText("Deine Antwort"), "dog{Enter}");
+        await user.type(screen.getByLabelText("Deine Antwort"), "dog{Control>}{Enter}{/Control}");
         expect(checkMock).not.toHaveBeenCalled();
     });
 
@@ -134,7 +156,7 @@ describe("LearnSession with AI check", () => {
         renderSession();
 
         expect(screen.queryByRole("button", { name: "Prüfen" })).not.toBeInTheDocument();
-        await user.type(screen.getByLabelText("Deine Antwort"), "cat{Enter}");
+        await user.type(screen.getByLabelText("Deine Antwort"), "cat{Control>}{Enter}{/Control}");
 
         expect(checkMock).toHaveBeenCalledWith(1, "cat");
         expect(await screen.findByText(/KI: Falsch/)).toBeInTheDocument();
