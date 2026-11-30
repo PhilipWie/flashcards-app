@@ -436,7 +436,7 @@ a {
   margin: 0 auto;
 }
 
-/* running learn session: about 95% of the top bar width (issue #46), wider on big screens (see learn mode) */
+/* running learn session: about 95% of the top bar width (issue #46) */
 .stack--learn {
   width: 95%;
   margin: 0 auto;
@@ -651,7 +651,7 @@ textarea.input {
 }
 
 /* ---------- Learn mode ---------- */
-/* card, typed answer and buttons; the chat joins as a second column on wide screens */
+/* card, typed answer and buttons; the chat sits below them by default (mobile first) */
 .learn-layout,
 .learn-main {
   display: grid;
@@ -659,20 +659,15 @@ textarea.input {
   align-items: start;
 }
 
-/* Mobile first: one column by default, the chat sits below the card.
-   From 64rem the chat gets its own column with a comfortable fixed width,
-   the card takes the rest (minmax(0, ...): long words can't widen the grid). */
-@media (min-width: 64rem) {
-  /* on wide screens the session may grow beyond the page frame (60rem),
-     so the card is not squeezed by the chat. Centered: negative margins of half the overflow */
-  .stack--learn {
-    --learn-width: min(95vw, 80rem);
-    width: var(--learn-width);
-    margin-inline: calc(50% - var(--learn-width) / 2);
-  }
-
+/* Very wide screens: the chat becomes a side panel right of the learn column.
+   The first track is 100%, so the card keeps its width and stays centered under the top bar;
+   the chat track overflows the column into the free space on the right.
+   Its width is that free space ((100vw - 100%) / 2) minus the gap and a margin to the window
+   edge (also room for a scrollbar), at most 28rem. From 98rem it is at least about 18rem wide,
+   below that the chat stays under the card. */
+@media (min-width: 98rem) {
   .learn-layout--chat {
-    grid-template-columns: minmax(0, 1fr) minmax(20rem, 28rem);
+    grid-template-columns: 100% min(28rem, calc((100vw - 100%) / 2 - 3rem));
   }
 
   /* stays visible while scrolling (needs align-items: start above) */

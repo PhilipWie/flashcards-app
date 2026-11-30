@@ -164,8 +164,8 @@ export default function LearnSession({ initialCards, onAnswer, doneActions }: Le
                 <progress className="progress" max={total} value={index} aria-label={t("session.progress")} />
             </section>
 
-            {/* wide screens: card on the left, chat on the right, so it is visible without scrolling.
-                Narrow screens: one column, the chat below the card (issue #46) */}
+            {/* very wide screens: the chat is a side panel right of the centered card column,
+                so it is visible without scrolling. Otherwise it sits below the card (issue #46) */}
             <div className={`learn-layout${showChat ? " learn-layout--chat" : ""}`}>
                 <div className="learn-main">
                     {/* key: every position is mounted fresh, so the card does not flip back visibly,
