@@ -42,7 +42,7 @@ Jeder Fehler wird gleich beantwortet: ein fester, maschinenlesbarer `code` und e
 | `CARD_TEXT_EMPTY` | 400 | Vorder- oder Rückseite leer |
 | `CARD_TEXT_TOO_LONG` | 400 | Vorder- oder Rückseite länger als 1000 Zeichen |
 | `NO_CHANGES` | 400 | `PATCH` einer Karte ohne `front` und `back` |
-| `ANSWER_INVALID` | 400 | KI-Prüfung: Antwort leer oder länger als 500 Zeichen |
+| `ANSWER_INVALID` | 400 | KI-Prüfung: Antwort leer oder länger als 2000 Zeichen |
 | `CHAT_INVALID` | 400 | KI-Chat: Verlauf oder Kontext ungültig |
 | `UNAUTHORIZED` | 401 | Token fehlt, ist ungültig oder abgelaufen |
 | `SESSION_EXPIRED` | 401 | Refresh-Cookie fehlt, ist abgelaufen, widerrufen oder wurde wiederverwendet: neu anmelden |
@@ -351,7 +351,7 @@ Lässt eine eingetippte Antwort von einem Sprachmodell prüfen. Nur ein **Vorsch
 
 | Feld | Typ | Regeln |
 |------|-----|--------|
-| `answer` | string | nicht leer, höchstens 500 Zeichen |
+| `answer` | string | nicht leer, höchstens 2000 Zeichen |
 
 **Antwort `200`**
 ```json
@@ -381,7 +381,7 @@ Frage an die KI zu einer Karte. **Es wird nichts gespeichert:** Das Frontend sch
 | Feld | Typ | Regeln |
 |------|-----|--------|
 | `messages` | Array von `{ role, content }` | 1–10 Einträge, `role` nur `user` oder `assistant`, abwechselnd, beginnt und endet mit `user`. `content` nicht leer, bei `user` höchstens 1000, bei `assistant` (frühere Antworten) höchstens 1500 Zeichen |
-| `answer` | string, optional | eingetippte Antwort, höchstens 500 Zeichen |
+| `answer` | string, optional | eingetippte Antwort, höchstens 2000 Zeichen |
 | `check` | `{ verdict, feedback }`, optional | Ergebnis von `/check`, damit die KI es kennt |
 
 **Antwort `200`**

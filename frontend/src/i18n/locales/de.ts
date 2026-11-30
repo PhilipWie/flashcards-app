@@ -131,6 +131,7 @@ const de = {
         position: "Karte {{current}} von {{total}}",
         repeat: "Wiederholung",
         yourAnswer: "Deine Antwort",
+        answerHint: "Strg + Enter (Mac: ⌘ + Enter) dreht die Karte um",
         noAnswer: "Keine Antwort eingegeben",
         didntKnow: "Nicht gewusst",
         knew: "Gewusst",

@@ -127,6 +127,7 @@ const en: Translation = {
         position: "Card {{current}} of {{total}}",
         repeat: "Repetition",
         yourAnswer: "Your answer",
+        answerHint: "Ctrl + Enter (Mac: ⌘ + Enter) flips the card",
         noAnswer: "No answer entered",
         didntKnow: "Didn't know",
         knew: "Knew it",

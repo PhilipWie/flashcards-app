@@ -1,7 +1,7 @@
 import { AiUnavailableError, completeJson } from './ai.js';
 
 // same limit as the answer field in the frontend
-export const ANSWER_MAX = 500;
+export const ANSWER_MAX = 2000;
 // longer texts from the model are cut
 export const FEEDBACK_MAX = 300;
 export const EXPLANATION_MAX = 800;
