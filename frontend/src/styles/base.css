@@ -662,12 +662,12 @@ textarea.input {
 /* Very wide screens: the chat becomes a side panel right of the learn column.
    The first track is 100%, so the card keeps its width and stays centered under the top bar;
    the chat track overflows the column into the free space on the right.
-   Its width is that free space ((100vw - 100%) / 2) minus the gap and a margin to the window
-   edge (also room for a scrollbar), at most 28rem. From 98rem it is at least about 18rem wide,
-   below that the chat stays under the card. */
-@media (min-width: 98rem) {
+   Its width is that free space ((100vw - 100%) / 2) minus the gap (1.5rem) and a margin to the
+   window edge (1.25rem, also room for a scrollbar), at most 36rem. From 97rem it is at least
+   about 18rem wide, below that the chat stays under the card. */
+@media (min-width: 97rem) {
   .learn-layout--chat {
-    grid-template-columns: 100% min(28rem, calc((100vw - 100%) / 2 - 3rem));
+    grid-template-columns: 100% min(36rem, calc((100vw - 100%) / 2 - 2.75rem));
   }
 
   /* stays visible while scrolling (needs align-items: start above) */
