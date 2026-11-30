@@ -4,7 +4,8 @@
 
 const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
 const DEFAULT_MODEL = 'anthropic/claude-haiku-5.5';
-const TIMEOUT_MS = 10_000;
+// long typed answers (up to 2000 characters) take the model longer, 10 s was too short (issue #46)
+const TIMEOUT_MS = 20_000;
 
 // any problem with the AI (no key, timeout, provider error, invalid output).
 // The message is for the server log only and never contains the key or provider text.
