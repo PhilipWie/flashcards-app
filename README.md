@@ -13,6 +13,7 @@
 ---
 > Für Details zu Setup, API, Authentifizierung, KI-Anbindung und Tests gibt es eine [technische Referenz](docs/technical_docu/README.md). <br>
 > Sie wurde überwiegend mit KI (Claude Code (Sonnet 5.5)) erstellt und von mir inhaltlich überflogen und dient als **Nachschlagewerk**.
+> Die präsentierte Powerpoint ist hier abrufbar: [Powerpoint](docs/Attachements/Flashcards-App.pdf)
 ---
 
 ## Ziel & Motivation
